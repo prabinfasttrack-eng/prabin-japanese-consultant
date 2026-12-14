@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prabin | Japanese Language Instructor & SSW Consultant</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP for subtle Japanese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRCode.js Library for client-side high-resolution QR generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        indigo: {
+                            950: '#171c3a',
+                        },
+                        crimson: {
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <img 
+                        src="WhatsApp Image 2026-12-14 at 3.42.35 PM.jpeg" 
+                        onerror="this.src='https://placehold.co/80x80/171c3a/ffffff?text=P'"
+                        alt="Prabin - JLPT and SSW Consultant" 
+                        class="w-11 h-11 rounded-full object-cover object-top border-2 border-indigo-950 group-hover:border-red-600 shadow-sm transition-colors shrink-0"
+                    >
+                    <div>
+                        <span class="block text-xl font-extrabold tracking-tight text-indigo-950 leading-none">PRABIN</span>
+                        <span class="block text-xs font-medium text-slate-500 tracking-wider uppercase mt-1">JLPT and SSW Consultant</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-indigo-950 transition-colors">About Prabin</a>
+                    <a href="#courses" class="text-sm font-semibold text-slate-600 hover:text-indigo-950 transition-colors">Courses (JLPT/JFT)</a>
+                    <a href="#ssw" class="text-sm font-semibold text-slate-600 hover:text-indigo-950 transition-colors">SSW Pathways</a>
+                    <a href="#locations" class="text-sm font-semibold text-slate-600 hover:text-indigo-950 transition-colors">Birtamode Office</a>
+                    <button type="button" onclick="openQRModal('website')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-indigo-950 text-sm font-semibold transition-colors">
+                        <i data-lucide="qr-code" class="w-4 h-4 text-red-600"></i>
+                        <span>QR Code</span>
+                    </button>
+                    <a href="#inquire" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold shadow-sm hover:bg-red-700 transition-all">
+                        <span>Enroll / Consult</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button type="button" onclick="openQRModal('website')" aria-label="Open QR Code" class="p-2.5 rounded-xl bg-slate-100 text-indigo-950 hover:bg-slate-200 focus:outline-none">
+                        <i data-lucide="qr-code" class="w-5 h-5 text-red-600"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#about" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">About Prabin</a>
+            <a href="#courses" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Courses (JLPT/JFT)</a>
+            <a href="#ssw" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">SSW Pathways</a>
+            <a href="#locations" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Birtamode Office (Jhapa)</a>
+            <button type="button" onclick="openQRModal('website'); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full flex items-center gap-2.5 px-4 py-3 rounded-xl text-base font-semibold text-indigo-950 bg-slate-100 hover:bg-slate-200">
+                <i data-lucide="qr-code" class="w-5 h-5 text-red-600"></i>
+                <span>View & Download QR Code</span>
+            </button>
+            <div class="pt-2">
+                <a href="#inquire" class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-red-600 text-white text-base font-semibold shadow-sm">
+                    <span>Free Consultation & Admission</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#inquire" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-indigo-950 text-white font-semibold text-base shadow-md hover:bg-indigo-900 transition-all">
+                            <span>Join Next 60-Day Batch</span>
+                            <i data-lucide="calendar-check" class="w-5 h-5 text-red-400"></i>
+                        </a>
+                        <a href="#ssw" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-white text-indigo-950 border-2 border-slate-200 font-semibold text-base hover:border-indigo-950/30 hover:bg-slate-50 transition-all">
+                            <span>Explore SSW Sectors</span>
+                            <i data-lucide="briefcase" class="w-5 h-5 text-slate-500"></i>
+                        </a>
+                        <button type="button" onclick="openQRModal('website')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-red-50 text-red-700 border-2 border-red-200/80 font-semibold text-base hover:bg-red-100 transition-all">
+                            <i data-lucide="qr-code" class="w-5 h-5 text-red-600"></i>
+                            <span>Share / Scan QR</span>
+                        </button>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-indigo-950 tracking-tight leading-[1.15]">
+                        Your Bridge to Japan: <span class="text-red-600">Language Mastery</span> & SSW Career Pathways
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Learn practical Japanese with <strong class="text-indigo-950 font-semibold">Prabin</strong> through structured <strong class="text-indigo-950 font-semibold">60-Day Intensive Batches</strong>. From JLPT N5–N3 & JFT-Basic exam preparation to end-to-end Specified Skilled Worker (SSW) career placement in Japan.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#inquire" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-indigo-950 text-white font-semibold text-base shadow-md hover:bg-indigo-900 transition-all">
+                            <span>Join Next 60-Day Batch</span>
+                            <i data-lucide="calendar-check" class="w-5 h-5 text-red-400"></i>
+                        </a>
+                        <a href="#ssw" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white text-indigo-950 border-2 border-slate-200 font-semibold text-base hover:border-indigo-950/30 hover:bg-slate-50 transition-all">
+                            <span>Explore SSW Sectors</span>
+                            <i data-lucide="briefcase" class="w-5 h-5 text-slate-500"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-indigo-950">60 Days</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Intensive Fast-Track</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-red-600">5 Sectors</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Direct SSW Pathways</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-indigo-950">Birtamode</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">& Pan-Nepal Online</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Card & Japanese Curriculum Highlight -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-indigo-900">
+                        <!-- Decorative Japanese Stamp (Hanko) -->
+                        <div class="absolute -top-4 -right-4 w-16 h-16 rounded-2xl bg-red-600 text-white flex flex-col items-center justify-center shadow-lg rotate-6 border-2 border-white">
+                            <span class="font-jp text-xs font-bold leading-none">合格</span>
+                            <span class="text-[10px] font-bold tracking-wider uppercase mt-1">PASS</span>
+                        </div>
+
+                        <div class="flex items-center gap-4 pb-6 border-b border-white/10">
+                            <img 
+                                src="WhatsApp Image 2026-12-14 at 3.42.35 PM.jpeg" 
+                                onerror="this.src='https://placehold.co/180x180/1e293b/ffffff?text=Prabin'"
+                                alt="Prabin - JLPT and SSW Consultant" 
+                                class="w-24 h-24 rounded-2xl object-cover object-top border-2 border-red-500/90 shadow-lg shrink-0"
+                            >
+                            <div>
+                                <h2 class="text-2xl font-bold text-white">prabin
+                            
+                                </h2>
+                                <span class="block text-sm font-semibold text-red-400 mt-0.5">JLPT and SSW Consultant</span>
+                                <p class="text-xs text-slate-300 font-jp mt-1">日本語教師・特定技能コンサルタント</p>
+                            </div>
+                        </div>
+
+                        <div class="py-6 space-y-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Standardized Textbooks & Curriculum</p>
+                            <div class="grid grid-cols-1 gap-3">
+                                <div class="flex items-center justify-between bg-white/5 px-4 py-3 rounded-xl border border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-red-600/20 text-red-400 flex items-center justify-center font-jp font-bold text-sm">み</span>
+                                        <div>
+                                            <p class="text-sm font-semibold text-white">Minna no Nihongo</p>
+                                            <p class="text-xs text-slate-400">Core Grammar & Vocabulary (N5–N4)</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-white/10 text-slate-200">Core</span>
+                                </div>
+
+                                <div class="flex items-center justify-between bg-white/5 px-4 py-3 rounded-xl border border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-jp font-bold text-sm">い</span>
+                                        <div>
+                                            <p class="text-sm font-semibold text-white">Irodori: Japanese for Life</p>
+                                            <p class="text-xs text-slate-400">JFT-Basic & Real-Life Communication</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300">JFT</span>
+                                </div>
+
+                                <div class="flex items-center justify-between bg-white/5 px-4 py-3 rounded-xl border border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-jp font-bold text-sm">新</span>
+                                        <div>
+                                            <p class="text-sm font-semibold text-white">Shin Kanzen Master</p>
+                                            <p class="text-xs text-slate-400">Advanced JLPT N3 Reading & Grammar</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300">N3</span>
+                        <div class="pt-2 space-y-2.5">
+                            <a href="#inquire" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition-colors">
+                                <span>Book Free Career Counseling</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                            <button type="button" onclick="openQRModal('vcard')" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-medium text-xs transition-colors border border-white/10">
+                                <i data-lucide="contact" class="w-4 h-4 text-red-400"></i>
+                                <span>Save Prabin's Contact via QR (vCard)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 order-2 lg:order-1 space-y-6">
+                    <!-- Portrait Card in About Section -->
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-slate-200">
+                            <img 
+                                src="WhatsApp Image 2026-12-14 at 3.42.35 PM.jpeg" 
+                                onerror="this.src='https://placehold.co/600x450/171c3a/ffffff?text=Prabin'"
+                                alt="Prabin - JLPT and SSW Consultant" 
+                                class="w-full h-full object-cover object-top"
+                            >
+                            <div class="absolute bottom-3 left-3 right-3 bg-indigo-950/90 backdrop-blur-sm text-white px-4 py-3 rounded-xl flex items-center justify-between border border-white/10">
+                                <div>
+                                    <p class="font-bold text-sm leading-tight">Prabin</p>
+                                    <p class="text-xs text-red-400 font-semibold">JLPT and SSW Consultant</p>
+                                </div>
+                                <span class="text-xs font-medium bg-white/10 px-2.5 py-1 rounded-lg">Birtamode, Jhapa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200/80 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-2xl bg-indigo-50 text-indigo-950 shrink-0">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-indigo-950">Result-Oriented Pedagogy</h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Focused on speaking confidence, listening comprehension, and mock CBT testing so students clear JFT-Basic and JLPT on their first attempt.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-2xl bg-red-50 text-red-600 shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-indigo-950">Transparent SSW Consultancy</h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Honest, step-by-step guidance from language exam booking and skill test preparation to employer interviews and Certificate of Eligibility (COE) processing.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-2xl bg-emerald-50 text-emerald-700 shrink-0">
+                                <i data-lucide="laptop" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-indigo-950">Hybrid Learning Flexibility</h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Attend physical morning/day classes at our Birtamode campus, or join interactive live online classes from anywhere in Nepal or abroad.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-red-600 font-bold text-sm uppercase tracking-wider">
+                        <span class="w-6 h-0.5 bg-red-600"></span>
+                        <span>About Prabin &mdash; JLPT and SSW Consultant</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-950 tracking-tight leading-tight">
+                        Bridging Nepali Talent with Japanese Standards of Excellence
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Navigating the journey to Japan requires more than memorizing vocabulary—it demands cultural readiness, practical communication, and trustworthy documentation guidance. As a dedicated <strong class="text-indigo-950">JLPT and SSW Consultant</strong>, I mentor students at every milestone.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Whether you are starting from Hiragana & Katakana in our <strong class="text-indigo-950">60-Day Intensive Foundation Course</strong> or preparing for advanced <strong class="text-indigo-950">JLPT N3</strong> and <strong class="text-indigo-950">SSW Skill Interviews</strong>, our campus in <strong class="text-indigo-950">Birtamode, Jhapa</strong> provides a disciplined, supportive environment modeled after Japanese workplace ethics.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section (JLPT & JFT-Basic) -->
+    <section id="courses" class="py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wider">
+                    Structured Language Programs
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-950 tracking-tight">
+                    Intensive 60-Day Physical & Online Courses
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Accelerate your Japanese proficiency with daily live instruction, audio-visual drills, kanji mastery, and weekly CBT mock exams.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Course 1: JLPT N5 -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200/90 hover:border-indigo-950/30 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-950 text-white font-bold text-xs">JLPT N5</span>
+                            <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">60 Days Intensive</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-indigo-950 mb-2">Beginner Foundation</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Complete mastery of Hiragana, Katakana, basic Kanji (~120), essential grammar, and everyday greetings.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-700 border-t border-slate-200 pt-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-red-600 shrink-0"></i>
+                                <span><strong>Book:</strong> Minna no Nihongo I (Ch. 1–25)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-indigo-950 shrink-0"></i>
+                                <span><strong>Mode:</strong> Physical & Live Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#inquire" onclick="selectProgram('JLPT N5 (60-Day Intensive)')" class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-white border border-slate-300 text-indigo-950 font-semibold text-sm hover:bg-indigo-950 hover:text-white transition-colors">
+                        <span>Enroll in N5</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Course 2: JFT-Basic -->
+                <div class="bg-indigo-950 text-white rounded-3xl p-6 shadow-xl relative flex flex-col justify-between ring-2 ring-red-600">
+                    <div class="absolute -top-3 right-6 bg-red-600 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                        Most Popular for SSW
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-red-600 text-white font-bold text-xs">JFT-Basic (A2)</span>
+                            <span class="text-xs font-semibold text-amber-300 bg-white/10 px-2.5 py-1 rounded-md">60 Days Fast-Track</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">SSW Work Visa Prep</h3>
+                        <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+                            Tailored specifically for the Japan Foundation Test for Basic Japanese (200+ score target) with real CBT simulation.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-200 border-t border-white/15 pt-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-red-400 shrink-0"></i>
+                                <span><strong>Books:</strong> Irodori Starter, Elem. 1 & 2</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="monitor-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span><strong>Includes:</strong> CBT Exam Practice & Audio</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#inquire" onclick="selectProgram('JFT-Basic (SSW Fast-Track)')" class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700 transition-colors">
+                        <span>Enroll in JFT-Basic</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Course 3: JLPT N4 -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200/90 hover:border-indigo-950/30 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-950 text-white font-bold text-xs">JLPT N4</span>
+                            <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">60 Days Intensive</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-indigo-950 mb-2">Elementary Fluency</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Master 300+ Kanji, transitive/intransitive verbs, honorifics (Keigo basics), and natural workplace conversation.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-700 border-t border-slate-200 pt-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-red-600 shrink-0"></i>
+                                <span><strong>Book:</strong> Minna no Nihongo II (Ch. 26–50)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-indigo-950 shrink-0"></i>
+                                <span><strong>Mode:</strong> Physical & Live Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#inquire" onclick="selectProgram('JLPT N4 (60-Day Intensive)')" class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-white border border-slate-300 text-indigo-950 font-semibold text-sm hover:bg-indigo-950 hover:text-white transition-colors">
+                        <span>Enroll in N4</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Course 4: JLPT N3 -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200/90 hover:border-indigo-950/30 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-950 text-white font-bold text-xs">JLPT N3</span>
+                            <span class="text-xs font-semibold text-indigo-950 bg-indigo-100 px-2.5 py-1 rounded-md">Intermediate</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-indigo-950 mb-2">Bridge to Mastery</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            650+ Kanji, complex sentence structures, newspaper comprehension, and professional business Japanese.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-700 border-t border-slate-200 pt-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-red-600 shrink-0"></i>
+                                <span><strong>Book:</strong> Shin Kanzen Master N3</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-indigo-950 shrink-0"></i>
+                                <span><strong>Mode:</strong> Physical & Live Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#inquire" onclick="selectProgram('JLPT N3 (Shin Kanzen Master)')" class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-white border border-slate-300 text-indigo-950 font-semibold text-sm hover:bg-indigo-950 hover:text-white transition-colors">
+                        <span>Enroll in N3</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SSW Pathways Section -->
+    <section id="ssw" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl space-y-3">
+                    <div class="inline-flex items-center gap-2 text-red-600 font-bold text-sm uppercase tracking-wider">
+                        <span class="w-6 h-0.5 bg-red-600"></span>
+                        <span>Specified Skilled Worker (特定技能)</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-950 tracking-tight">
+                        High-Demand SSW Career Sectors in Japan
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Complete skill test training, sector-specific Japanese terminology, interview preparation, and recruitment coordination across five core industries.
+                    </p>
+                </div>
+                <div class="bg-white px-5 py-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-xs sm:text-sm">
+                        <p class="font-bold text-indigo-950">Eligibility Requirement</p>
+                        <p class="text-slate-500">JFT-Basic / JLPT N4 + SSW Sector Skill Exam</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 SSW Sectors Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Sector 1: Caregiving -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-5 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-indigo-950">Caregiving (Kaigo)</h3>
+                        <span class="font-jp text-xs font-semibold text-slate-400">介護</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        High salary & long-term career growth in Japanese elderly care facilities. Includes Nursing Care Japanese & Skill Evaluation Exam prep.
+                    </p>
+                    <a href="#inquire" onclick="selectSSW('Caregiving (Kaigo)')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-700">
+                        <span>Inquire about Caregiving</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Sector 2: Building Construction -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-950 flex items-center justify-center mb-5 group-hover:bg-indigo-950 group-hover:text-white transition-colors">
+                        <i data-lucide="hard-hat" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-indigo-950">Building Construction</h3>
+                        <span class="font-jp text-xs font-semibold text-slate-400">建設</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Civil engineering, interior finishing, scaffolding, and infrastructure roles with strong employer demand and SSW Type 2 upgrade potential.
+                    </p>
+                    <a href="#inquire" onclick="selectSSW('Building Construction')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-950 hover:text-red-600">
+                        <span>Inquire about Construction</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Sector 3: Logistics & Warehouse Management -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-950 flex items-center justify-center mb-5 group-hover:bg-indigo-950 group-hover:text-white transition-colors">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-indigo-950">Logistics & Warehouse</h3>
+                        <span class="font-jp text-xs font-semibold text-slate-400">自動車運送・倉庫</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Modern supply chain operations, inventory sorting, automated warehouse management, and logistics distribution centers across Japan.
+                    </p>
+                    <a href="#inquire" onclick="selectSSW('Logistics & Warehouse Management')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-950 hover:text-red-600">
+                        <span>Inquire about Logistics</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Sector 4: Building Cleaning -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-950 flex items-center justify-center mb-5 group-hover:bg-indigo-950 group-hover:text-white transition-colors">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-indigo-950">Building Cleaning</h3>
+                        <span class="font-jp text-xs font-semibold text-slate-400">ビルクリーニング</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Commercial facility hygiene, hotel & office maintenance, and specialized equipment handling with clean, structured working hours.
+                    </p>
+                    <a href="#inquire" onclick="selectSSW('Building Cleaning')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-950 hover:text-red-600">
+                        <span>Inquire about Building Cleaning</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Sector 5: Agriculture -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5 group-hover:bg-emerald-700 group-hover:text-white transition-colors">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-indigo-950">Agriculture</h3>
+                        <span class="font-jp text-xs font-semibold text-slate-400">農業</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Smart greenhouse cultivation, crop harvesting, and livestock management in Japan's peaceful, low-living-cost prefectures.
+                    </p>
+                    <a href="#inquire" onclick="selectSSW('Agriculture')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+                        <span>Inquire about Agriculture</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- End-to-End Consultancy Card -->
+                <div class="bg-indigo-950 text-white rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-white/10 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            Full Placement Support
+                        </span>
+                        <h3 class="text-xl font-bold text-white mb-2">Not Sure Which Sector Fits You?</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Book a 1-on-1 counseling session with Prabin Sensei to evaluate your academic background, physical preference, and timeline.
+                        </p>
+                    </div>
+                    <a href="#inquire" class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition-colors">
+                        <span>Schedule Free Counseling</span>
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section (Birtamode, Jhapa) -->
+    <section id="locations" class="py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-950/5 text-indigo-950 font-bold text-xs uppercase tracking-wider">
+                    Eastern Nepal Hub
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-950 tracking-tight">
+                    Visit Our Birtamode Office
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Modern classrooms equipped with audio-visual listening labs, mock CBT computer stations, and dedicated SSW counseling desks.
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <!-- Birtamode Campus -->
+                <div class="bg-slate-50 rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                Koshi Province, Nepal
+                            </span>
+                            <span class="text-xs font-semibold text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200">
+                                Sun – Fri | 6:30 AM – 5:30 PM
+                            </span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-950 mb-3">Birtamode Campus (Jhapa)</h3>
+                        <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
+                            Serving students across Jhapa, Ilam, Morang, and Sunsari with morning and day 60-day intensive batches, JFT-Basic mock CBT labs, SSW interview preparation, and complete visa documentation support.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700 mb-8 pt-4 border-t border-slate-200">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="navigation" class="w-5 h-5 text-red-600 shrink-0"></i>
+                                <span>Birtamode, Jhapa</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="phone" class="w-5 h-5 text-indigo-950 shrink-0"></i>
+                                <a href="tel:9705852860" class="font-semibold hover:text-red-600 transition-colors">9705852860</a>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="mail" class="w-5 h-5 text-red-600 shrink-0"></i>
+                                <a href="mailto:pkoirala95@gmail.com" class="font-semibold hover:text-red-600 transition-colors">pkoirala95@gmail.com</a>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="users" class="w-5 h-5 text-indigo-950 shrink-0"></i>
+                                <span>Small Batch Sizes & Personal Care</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="#inquire" onclick="selectLocation('Birtamode (Jhapa)')" class="inline-flex items-center justify-center gap-2 flex-1 py-3.5 px-5 rounded-xl bg-indigo-950 text-white font-semibold text-sm hover:bg-indigo-900 transition-colors">
+                            <span>Book Visit at Birtamode</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="tel:9705852860" class="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white border border-slate-300 text-indigo-950 font-semibold text-sm hover:bg-slate-100 transition-colors">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-red-600"></i>
+                            <span>Call 9705852860</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Inquiry & Registration Form Section -->
+    <section id="inquire" class="py-20 bg-indigo-950 text-white relative overflow-hidden">
+        <!-- Subtle background decorative circle -->
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-red-600/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Contact Details & Direct Channels -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-red-600/20 text-red-400 font-bold text-xs uppercase tracking-wider">
+                            Admissions & Counseling Open
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                            Start Your Journey to Japan Today
+                        </h2>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            Fill out the registration form to reserve your seat in our upcoming 60-Day Intensive Batch or request a free SSW eligibility assessment with Prabin.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a href="tel:9705852860" class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                            <div class="p-2.5 rounded-xl bg-red-600/20 text-red-400 shrink-0">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Direct Phone / WhatsApp</p>
+                                <p class="text-base font-bold text-white mt-0.5">9705852860</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Available 7:00 AM – 7:00 PM (NPT)</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:pkoirala95@gmail.com" class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                            <div class="p-2.5 rounded-xl bg-red-600/20 text-red-400 shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Official Email</p>
+                                <p class="text-base font-bold text-white mt-0.5">pkoirala95@gmail.com</p>
+                                <p class="text-xs text-slate-400 mt-0.5">For student & employer inquiries</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="p-2.5 rounded-xl bg-red-600/20 text-red-400 shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Office & Class Modes</p>
+                                <p class="text-sm font-semibold text-white mt-0.5">Birtamode, Jhapa (Physical) &bull; Live Zoom Online</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Student Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                        <h3 class="text-2xl font-bold text-indigo-950 mb-1">Student Inquiry & Batch Registration</h3>
+                        <p class="text-sm text-slate-500 mb-6">Complete your details below and we will contact you within 24 hours.</p>
+
+                        <!-- Custom Inline Confirmation Box (Hidden initially) -->
+                        <div id="form-success-box" class="hidden mb-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-base">Arigatou Gozaimasu! Inquiry Received.</h4>
+                                    <p id="success-summary" class="text-sm text-emerald-800 mt-1"></p>
+                                    <button type="button" onclick="resetInquiryForm()" class="mt-3 text-xs font-bold uppercase tracking-wider text-emerald-700 underline hover:text-emerald-900">
+                                        Submit Another Inquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="student-inquiry-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required placeholder="e.g., Suman Thapa"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-950 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone / WhatsApp Number *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="e.g., 98XXXXXXXX"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-950 focus:border-transparent">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="studyMode" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Preferred Location / Mode *</label>
+                                    <select id="studyMode" name="studyMode" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-950 focus:border-transparent">
+                                        <option value="Birtamode (Jhapa) - Physical">Birtamode (Jhapa) - Physical Class</option>
+                                        <option value="Online Live Class (60-Day Intensive)">Online Live Class (60-Day Intensive)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="courseSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Target Course *</label>
+                                    <select id="courseSelect" name="courseSelect" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-950 focus:border-transparent">
+                                        <option value="JFT-Basic (SSW Fast-Track)">JFT-Basic (SSW Fast-Track)</option>
+                                        <option value="JLPT N5 (60-Day Intensive)">JLPT N5 (60-Day Intensive)</option>
+                                        <option value="JLPT N4 (60-Day Intensive)">JLPT N4 (60-Day Intensive)</option>
+                                        <option value="JLPT N3 (Shin Kanzen Master)">JLPT N3 (Shin Kanzen Master)</option>
+                                        <option value="SSW Consultation Only (Already Passed JFT/N4)">SSW Consultation Only (Already Passed JFT/N4)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sswSector" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Interested SSW Sector (Optional)</label>
+                                <select id="sswSector" name="sswSector"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-950 focus:border-transparent">
+                                    <option value="Undecided / Need Guidance">Undecided — Need Prabin's Guidance</option>
+                                    <option value="Caregiving (Kaigo)">Caregiving (Kaigo)</option>
+                                    <option value="Building Construction">Building Construction</option>
+                                    <option value="Logistics & Warehouse Management">Logistics & Warehouse Management</option>
+                                    <option value="Building Cleaning">Building Cleaning</option>
+                                    <option value="Agriculture">Agriculture</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Questions or Current Japanese Level</label>
+                                <textarea id="message" name="message" rows="3" placeholder="Tell us about your education, preferred batch timing (Morning/Day), or questions about Japan SSW..."
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-950 focus:border-transparent"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+                                <span>Submit Registration & Request Callback</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <img 
+                        src="WhatsApp Image 2026-12-14 at 3.42.35 PM.jpeg" 
+                        onerror="this.src='https://placehold.co/80x80/dc2626/ffffff?text=P'"
+                        alt="Prabin - JLPT and SSW Consultant" 
+                        class="w-10 h-10 rounded-full object-cover object-top border-2 border-red-600 shadow-sm shrink-0"
+                    >
+                    <div>
+                        <span class="text-white font-bold text-lg tracking-tight">PRABIN</span>
+                        <span class="block text-xs text-slate-400">JLPT and SSW Consultant &bull; Birtamode, Jhapa</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#courses" class="hover:text-white transition-colors">60-Day Courses</a>
+                    <a href="#ssw" class="hover:text-white transition-colors">SSW Pathways</a>
+                    <a href="#locations" class="hover:text-white transition-colors">Birtamode Office</a>
+                    <button type="button" onclick="openQRModal('website')" class="hover:text-white transition-colors inline-flex items-center gap-1">
+                        <i data-lucide="qr-code" class="w-3.5 h-3.5 text-red-400"></i>
+                        <span>QR Code</span>
+                    </button>
+                    <a href="tel:9705852860" class="hover:text-white transition-colors">9705852860</a>
+                    <a href="mailto:pkoirala95@gmail.com" class="hover:text-white transition-colors">pkoirala95@gmail.com</a>
+                </div>
+
+                <p class="text-xs text-slate-500">
+                    &copy; <span id="current-year"></span> Prabin &mdash; JLPT and SSW Consultant. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive QR Code Generator & Download Modal -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-opacity" aria-labelledby="qr-modal-title" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="bg-indigo-950 px-6 py-5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img 
+                        src="WhatsApp Image 2026-12-14 at 3.42.35 PM.jpeg" 
+                        onerror="this.src='https://placehold.co/80x80/dc2626/ffffff?text=P'"
+                        alt="Prabin" 
+                        class="w-11 h-11 rounded-full object-cover object-top border-2 border-red-500 shrink-0"
+                    >
+                    <div>
+                        <h3 id="qr-modal-title" class="text-lg font-extrabold leading-tight">Prabin</h3>
+                        <p class="text-xs text-red-400 font-semibold">JLPT and SSW Consultant</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeQRModal()" aria-label="Close QR Modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mode Switcher Tabs -->
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl">
+                    <button type="button" id="tab-website" onclick="switchQRMode('website')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-950 shadow-sm flex items-center justify-center gap-1.5">
+                        <i data-lucide="globe" class="w-4 h-4 text-red-600"></i>
+                        <span>Website QR</span>
+                    </button>
+                    <button type="button" id="tab-vcard" onclick="switchQRMode('vcard')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-indigo-950 flex items-center justify-center gap-1.5">
+                        <i data-lucide="contact" class="w-4 h-4 text-red-600"></i>
+                        <span>Contact vCard</span>
+                    </button>
+                </div>
+
+                <!-- Custom URL Input (Visible only in Website QR mode) -->
+                <div id="website-url-box" class="space-y-1.5">
+                    <label for="custom-qr-url" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Website Link (Editable)</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="custom-qr-url" placeholder="https://your-website-link.com"
+                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-950">
+                        <button type="button" onclick="copyQRLink()" title="Copy Link" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-indigo-950 font-semibold text-xs flex items-center gap-1 transition-colors shrink-0">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="copy-btn-text">Copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- vCard Info Summary (Visible only in Contact vCard mode) -->
+                <div id="vcard-info-box" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+                    <p class="font-bold text-indigo-950">Scan to save directly to phone contacts:</p>
+                    <p><span class="text-slate-500">Name:</span> Prabin (JLPT and SSW Consultant)</p>
+                    <p><span class="text-slate-500">Phone:</span> 9705852860 &bull; <span class="text-slate-500">Email:</span> pkoirala95@gmail.com</p>
+                    <p><span class="text-slate-500">Location:</span> Birtamode, Jhapa, Nepal</p>
+                </div>
+
+                <!-- QR Display Card -->
+                <div class="flex flex-col items-center justify-center p-6 rounded-3xl bg-slate-50 border-2 border-dashed border-slate-200">
+                    <div id="qrcode-canvas-container" class="p-3 bg-white rounded-2xl shadow-md border border-slate-100 flex items-center justify-center"></div>
+                    <p id="qr-caption" class="mt-3 text-xs font-semibold text-slate-600 text-center">
+                        Scan with any phone camera to open Prabin's Website
+                    </p>
+                </div>
+
+                <!-- Download High-Res Branded PNG Button -->
+                <button type="button" onclick="downloadBrandedQR()" class="w-full py-3.5 px-5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Download High-Res Branded QR (PNG)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current footer year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile navigation toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Helper functions to pre-fill form when user clicks specific cards
+        function selectProgram(courseName) {
+            const select = document.getElementById('courseSelect');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === courseName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        function selectSSW(sectorName) {
+            const select = document.getElementById('sswSector');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === sectorName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        function selectLocation(cityPrefix) {
+            const select = document.getElementById('studyMode');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value.startsWith(cityPrefix)) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        // Form Submission Handler (No alert() used)
+        const inquiryForm = document.getElementById('student-inquiry-form');
+        const successBox = document.getElementById('form-success-box');
+        const successSummary = document.getElementById('success-summary');
+
+        inquiryForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            try {
+                const name = document.getElementById('fullName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const mode = document.getElementById('studyMode').value;
+                const course = document.getElementById('courseSelect').value;
+                const sector = document.getElementById('sswSector').value;
+
+                successSummary.innerHTML = `Thank you, <strong>${name}</strong>. We have registered your interest for <strong>${course}</strong> (${mode}) with SSW focus on <strong>${sector}</strong>. Prabin's team will reach out to <strong>${phone}</strong> shortly.`;
+                
+                inquiryForm.classList.add('hidden');
+                successBox.classList.remove('hidden');
+            } catch (err) {
+                console.error('Form submission error:', err);
+            }
+        });
+
+        function resetInquiryForm() {
+            inquiryForm.reset();
+            successBox.classList.add('hidden');
+            inquiryForm.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // QR Code Generator & Branded PNG Exporter
+        // ==========================================
+        let currentQRMode = 'website';
+        const qrModal = document.getElementById('qr-modal');
+        const qrContainer = document.getElementById('qrcode-canvas-container');
+        const customUrlInput = document.getElementById('custom-qr-url');
+
+        // Initialize default URL cleanly
+        function getDefaultWebsiteUrl() {
+            const href = window.location.href;
+            if (href && href.startsWith('http')) {
+                return href.split('#')[0];
+            }
+            return 'https://prabin-jlpt-ssw.com';
+        }
+
+        customUrlInput.value = getDefaultWebsiteUrl();
+
+        // Build vCard 3.0 payload for Prabin
+        function getVCardPayload() {
+            const siteUrl = customUrlInput.value.trim() || getDefaultWebsiteUrl();
+            return [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Koirala;Prabin;;;',
+                'FN:Prabin - JLPT and SSW Consultant',
+                'ORG:Prabin Japanese Language & SSW Consultancy',
+                'TITLE:JLPT and SSW Consultant',
+                'TEL;TYPE=CELL,VOICE:+9779705852860',
+                'EMAIL;TYPE=PREF,INTERNET:pkoirala95@gmail.com',
+                'ADR;TYPE=WORK:;;Birtamode;Jhapa;Koshi Province;;Nepal',
+                `URL:${siteUrl}`,
+                'END:VCARD'
+            ].join('\n');
+        }
+
+        function renderQRCode() {
+            qrContainer.innerHTML = '';
+            const payload = currentQRMode === 'website'
+                ? (customUrlInput.value.trim() || getDefaultWebsiteUrl())
+                : getVCardPayload();
+
+            try {
+                new QRCode(qrContainer, {
+                    text: payload,
+                    width: 210,
+                    height: 210,
+                    colorDark: '#171c3a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                console.error('QR generation failed:', e);
+            }
+        }
+
+        function switchQRMode(mode) {
+            currentQRMode = mode;
+            const tabWebsite = document.getElementById('tab-website');
+            const tabVcard = document.getElementById('tab-vcard');
+            const urlBox = document.getElementById('website-url-box');
+            const vcardBox = document.getElementById('vcard-info-box');
+            const caption = document.getElementById('qr-caption');
+
+            if (mode === 'website') {
+                tabWebsite.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-950 shadow-sm flex items-center justify-center gap-1.5';
+                tabVcard.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-indigo-950 flex items-center justify-center gap-1.5';
+                urlBox.classList.remove('hidden');
+                vcardBox.classList.add('hidden');
+                caption.textContent = "Scan with any phone camera to open Prabin's Website";
+            } else {
+                tabVcard.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-950 shadow-sm flex items-center justify-center gap-1.5';
+                tabWebsite.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-indigo-950 flex items-center justify-center gap-1.5';
+                urlBox.classList.add('hidden');
+                vcardBox.classList.remove('hidden');
+                caption.textContent = "Scan to save Prabin's Phone (9705852860) & Email directly";
+            }
+            renderQRCode();
+        }
+
+        function openQRModal(mode = 'website') {
+            qrModal.classList.remove('hidden');
+            qrModal.classList.add('flex');
+            switchQRMode(mode);
+        }
+
+        function closeQRModal() {
+            qrModal.classList.add('hidden');
+            qrModal.classList.remove('flex');
+        }
+
+        // Update QR live when user edits custom URL
+        customUrlInput.addEventListener('input', () => {
+            if (currentQRMode === 'website') {
+                renderQRCode();
+            }
+        });
+
+        // Close modal when clicking outside dialog card
+        qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) {
+                closeQRModal();
+            }
+        });
+
+        // Clipboard copy helper using execCommand for iframe compatibility
+        function copyQRLink() {
+            customUrlInput.select();
+            customUrlInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                const copyText = document.getElementById('copy-btn-text');
+                copyText.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyText.textContent = 'Copy';
+                }, 2000);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+        }
+
+        // Export High-Resolution Branded QR Card as PNG
+        function downloadBrandedQR() {
+            const sourceCanvas = qrContainer.querySelector('canvas');
+            if (!sourceCanvas) return;
+
+            const exportCanvas = document.createElement('canvas');
+            const width = 640;
+            const height = 820;
+            exportCanvas.width = width;
+            exportCanvas.height = height;
+            const ctx = exportCanvas.getContext('2d');
+
+            // Card Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            // Top Navy Banner
+            ctx.fillStyle = '#171c3a';
+            ctx.fillRect(0, 0, width, 150);
+
+            // Red Accent Stripe
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(0, 150, width, 10);
+
+            // Header Text
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 38px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('PRABIN', width / 2, 72);
+
+            ctx.fillStyle = '#fca5a5';
+            ctx.font = '600 20px Inter, sans-serif';
+            ctx.fillText('JLPT and SSW Consultant', width / 2, 112);
+
+            // QR Code Frame
+            const qrSize = 400;
+            const qrX = (width - qrSize) / 2;
+            const qrY = 205;
+
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32);
+
+            // Draw high-res QR code
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(sourceCanvas, qrX, qrY, qrSize, qrSize);
+
+            // Footer Details
+            ctx.fillStyle = '#171c3a';
+            ctx.font = 'bold 22px Inter, sans-serif';
+            const badgeText = currentQRMode === 'website'
+                ? 'SCAN TO VISIT OFFICIAL WEBSITE'
+                : 'SCAN TO SAVE CONTACT (vCARD)';
+            ctx.fillText(badgeText, width / 2, 675);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '500 18px Inter, sans-serif';
+            ctx.fillText('Birtamode, Jhapa  |  Tel: 9705852860', width / 2, 718);
+            ctx.fillText('Email: pkoirala95@gmail.com', width / 2, 750);
+
+            // Trigger Download
+            const link = document.createElement('a');
+            const suffix = currentQRMode === 'website' ? 'Website' : 'Contact-vCard';
+            link.download = `Prabin-JLPT-SSW-${suffix}-QR.png`;
+            link.href = exportCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
